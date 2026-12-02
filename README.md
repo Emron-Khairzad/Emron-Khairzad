@@ -6,7 +6,7 @@ Fairfax, Virginia (Washington, DC metro) · U.S. Citizen · B.S. Information Tec
 
 I build fault-tolerant AWS environments, segmented networks and compliance tooling. Then I document the build so the next engineer can repeat it.
 
-[Portfolio](https://emron-khairzad-systems-portfolio.tawnyimage1.chatgpt.site) · [Email](mailto:emron2005@outlook.com)
+[LinkedIn](https://www.linkedin.com/in/emron-khairzad/) · [Cosine Technologies](https://cosinetech.net/) · [Portfolio](https://emron-khairzad-systems-portfolio.tawnyimage1.chatgpt.site) · [Email](mailto:emron2005@outlook.com)
 
 ![AWS Certified Cloud Practitioner and AWS Certified AI Practitioner](https://img.shields.io/badge/AWS-Cloud%20Practitioner%20%7C%20AI%20Practitioner-FF9900?style=flat-square)
 ![CompTIA A+, Network+ and IT Operations Specialist](https://img.shields.io/badge/CompTIA-A%2B%20%7C%20Network%2B%20%7C%20CIOS-C8202F?style=flat-square)
@@ -21,13 +21,13 @@ CTO and co-founder of Cosine Technologies, where I am building an AI-assisted CM
 
 In AWS I have built and tested fault-tolerant, multi-AZ and event-driven environments across more than 15 services: load-balanced Auto Scaling tiers, peered VPCs with flow logging, Cognito-secured applications behind CloudFront, and stacks managed with CloudFormation. I have also stood up Windows Server 2025 and Ubuntu web infrastructure from bare installs. At work I configure Linux PCs over SSH, read device and application logs, and resolve POS, payment-device and network issues. On my own time I run a rack-mounted lab with VLAN segmentation, zone-based firewalling, IDS/IPS and Proxmox virtualization.
 
-Most of what I know I taught myself by building: a home lab from bare hardware, three AI products before Cosine, and the compliance tooling I work on now. I pick up a new stack by shipping something with it.
+Most of what I know I taught myself by building: a home lab from bare hardware, three AI products before Cosine, and the compliance tooling I work on now. I pick up a new stack by shipping something with it. That includes AI: a voice receptionist whose intent model scores 90.9% on held-out data, a fine-tuned local LLM, and the retrieval pipeline behind Cosine's platform.
 
 Every cloud and systems project below links to its build documentation: step-by-step screenshots of the work, with account IDs redacted.
 
 ## Experience
 
-**Cosine Technologies LLC** — CTO and Co-Founder
+**[Cosine Technologies LLC](https://cosinetech.net/)** — CTO and Co-Founder
 June 2026 – Present · Northern Virginia
 
 Early-stage IT security consulting firm focused on CMMC Level 2 and Level 3 readiness for Defense Industrial Base (DIB) contractors.
@@ -90,7 +90,8 @@ Relevant coursework: cloud computing, web server administration, machine learnin
 | Virtualization and hardware | Proxmox VE, LXC containers, VirtualBox, rack infrastructure, patch panels, managed PoE switches, UPS |
 | Security and compliance | CMMC 2.0 Level 2, NIST SP 800-171, CUI protection, readiness and gap assessment, network segmentation, defense in depth, least privilege, SSH key authentication (Ed25519), DNS filtering |
 | IT support and tools | ServiceNow, Microsoft 365 (Outlook, Teams, SharePoint), macOS and Windows 10/11 provisioning, IT asset inventory, POS systems, technical documentation, Git and GitHub |
-| AI and software | Python, SQL (MySQL), OpenAI API (ChatGPT), Flask, Streamlit, LangChain, Ollama (local LLMs), ChromaDB, retrieval-augmented generation (RAG), Node.js and Apache/PHP application deployment, Stripe payments, Gmail and Outlook email integration, JSON, HTML, CSS |
+| AI and machine learning | scikit-learn (TF-IDF, linear SVM, logistic regression, Naive Bayes, MLP), model evaluation (precision, recall, F1, confusion matrix), LLM fine-tuning (LoRA, QLoRA, Unsloth), GGUF quantization, Ollama (local LLMs, Modelfiles), LangChain, ChromaDB, retrieval-augmented generation (RAG), OpenAI API (ChatGPT), Hugging Face datasets, Google Colab, RNN/LSTM text classification |
+| Software | Python, Flask, Streamlit, pandas, SQL (MySQL), JavaScript, HTML, CSS, JSON, REST APIs, Google Calendar API, OAuth 2.0, SMTP email, Stripe payments, Node.js and Apache/PHP application deployment |
 
 ## Projects
 
@@ -108,7 +109,7 @@ AI-assisted gap analysis for defense contractors preparing for CMMC Level 2. I c
 
 **Stack:** Python, LangChain, Ollama, ChromaDB, Streamlit, AWS (IAM, VPC, S3, RDS, KMS, CloudWatch)
 
-**Status:** in development
+**Status:** in development · **Company site:** [cosinetech.net](https://cosinetech.net/)
 
 ### AWS Cloud
 
@@ -260,14 +261,29 @@ A rack-mounted lab built like a small-office network: segmented, firewalled, mon
 
 ### AI and Software
 
-#### AI Voice Booking Agent
+#### AI Voice Receptionist for a Service Business
 
-A voice agent that takes appointment calls for a service business from first word to confirmed booking.
+A browser-based voice agent that answers customer questions and books appointments from first word to confirmed booking. Built on a team of three, where I was the backend developer and integration lead.
 
-- Hybrid ensemble machine-learning classifier that identifies caller intent.
-- Books appointments directly into Google Calendar and sends email confirmations over SMTP.
+- **Intent model:** trained and compared five approaches on 935 labeled customer messages across nine intents: Naive Bayes, logistic regression, a ReLU neural network, a calibrated linear SVM and a hybrid ensemble. The calibrated SVM on word and character TF-IDF features reached 90.9% accuracy and 0.89 macro F1 on a held-out 20% test set.
+- **Conversation engine:** Flask backend with a multi-turn booking flow, context memory for follow-ups like "what about a sedan", and fuzzy matching (RapidFuzz) to pull services and vehicle types out of messy phrasing.
+- **Integrations:** creates Google Calendar events with invites for the customer and the business through the Calendar API (OAuth 2.0), and sends HTML confirmation emails over Gmail SMTP.
+- **Voice:** microphone input and spoken replies in the browser.
+- **Error analysis:** per-class scores and a confusion matrix showed "hours" questions being confused with "duration", which led to keyword overrides and per-intent confidence thresholds.
 
-**Stack:** Python, Flask, ensemble ML classification, Google Calendar, Gmail SMTP
+**Stack:** Python, Flask, scikit-learn, TF-IDF, RapidFuzz, pandas, Google Calendar API, OAuth 2.0, SMTP, JavaScript
+
+**Demo:** [video walkthrough](https://www.youtube.com/watch?v=MdUnBu2SZO0)
+
+#### Career Buddy: Fine-Tuned Local LLM
+
+A Llama 3.2 model fine-tuned to coach IT students on resumes and interviews, running fully offline. Built on a team of two.
+
+- **Fine-tuning:** QLoRA on Llama 3.2 3B Instruct with Unsloth, loaded in 4-bit mode on a free Colab T4 GPU (LoRA rank 16, learning rate 2e-4, 8-bit AdamW), using a 22,855-example resume and career dataset converted to chat-format JSONL.
+- **Deployment:** exported the model to GGUF with Q4_K_M quantization and served it locally through Ollama with a custom Modelfile (system prompt, temperature, context window).
+- **Evaluation:** set seven success criteria before training, including relevance, instruction following and honesty, then compared the fine-tuned model against the base model on the same prompts. The first run showed repetition and weak formatting, and the write-up documents the likely causes: too few training steps, a chat-template mismatch and dataset formatting.
+
+**Stack:** Llama 3.2, LoRA and QLoRA, Unsloth, Hugging Face datasets, Google Colab, GGUF quantization, Ollama
 
 #### Senior Design Capstone (in progress)
 
